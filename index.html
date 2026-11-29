@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam-Week Routine Checklist | P13</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f6fa;--card:#fff;--text:#1d2433;--muted:#5d6678;--line:#d9dde7;--accent:#2f6fed;--accent-soft:#e6eefd;--ok:#1f9d55;--warn:#c77700;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b2029;--text:#eceff6;--muted:#9aa4b8;--line:#2e3544;--accent:#6b9bff;--accent-soft:#222c44;--ok:#4cc38a;--warn:#f0b04a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1b2029;--text:#eceff6;--muted:#9aa4b8;--line:#2e3544;--accent:#6b9bff;--accent-soft:#222c44;--ok:#4cc38a;--warn:#f0b04a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.9rem;margin:0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.field{flex:1;min-width:140px}
+label.lbl{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{resize:vertical;min-height:70px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:680px){.grid{grid-template-columns:1fr}}
+.habit{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--bg);user-select:none}
+.habit input{width:22px;height:22px;accent-color:var(--ok);flex:none;cursor:pointer}
+.habit.done{border-color:var(--ok)}
+.habit.done span{text-decoration:line-through;color:var(--muted)}
+.task{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.task b{width:20px;color:var(--muted)}
+.bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.small{font-size:.85rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:680px){.cols{grid-template-columns:1fr}}
+.col{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.col h3{margin:0 0 6px;font-size:.9rem}
+.col ul{margin:0;padding-left:18px;font-size:.9rem}
+.col.d h3{color:var(--ok)}.col.p h3{color:var(--warn)}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
+@media print{body{background:#fff}.actions,.noprint{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <span class="tag">Team P13 · INT335 Design Thinking</span>
+      <h1>Exam-Week Routine Checklist</h1>
+      <p class="sub">A simple daily sheet to keep meals, water, breaks, study tasks and sleep on track during exams.</p>
+    </div>
+    <div class="actions noprint"><button id="print">Print sheet</button></div>
+  </header>
+
+  <section class="card" aria-label="Date">
+    <div class="row">
+      <div class="field"><label class="lbl" for="date">Date</label><input type="date" id="date"></div>
+      <div class="field"><label class="lbl" for="day">Day</label><input type="text" id="day" readonly></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Progress">
+    <h2>Today’s progress</h2>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+    <div class="small" id="ptext">0 of 5 habits done</div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-label="Daily habits">
+      <h2>Daily habits</h2>
+      <div id="habits"></div>
+    </section>
+    <section class="card" aria-label="Study plan">
+      <h2>Study plan <span class="small">(up to 3 tasks)</span></h2>
+      <div class="task"><b>1.</b><input type="text" class="st" placeholder="Write a study task"></div>
+      <div class="task"><b>2.</b><input type="text" class="st" placeholder="Write a study task"></div>
+      <div class="task"><b>3.</b><input type="text" class="st" placeholder="Write a study task"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-label="Note or adjustment">
+    <h2>Note / adjustment</h2>
+    <label class="lbl" for="note">Record a change, a missed habit, or anything that did not go to plan.</label>
+    <textarea id="note" placeholder="e.g. Lunch delayed because a topic took longer. Will eat at 2 pm."></textarea>
+  </section>
+
+  <section class="card" aria-label="Day review">
+    <h2>Day review</h2>
+    <div class="cols">
+      <div class="col d"><h3>Done</h3><ul id="done"></ul></div>
+      <div class="col p"><h3>Pending</h3><ul id="pend"></ul></div>
+      <div class="col"><h3>Tomorrow</h3><textarea id="tmr" placeholder="Plan for tomorrow" style="min-height:60px"></textarea></div>
+    </div>
+    <p class="small" style="margin:10px 0 0">Progress stays visible on the page. There are no automatic alerts, so check back during the day.</p>
+  </section>
+
+  <div class="actions noprint"><button id="clear">Clear this day</button></div>
+  <footer>Rough prototype for user testing · saved only in this browser</footer>
+</div>
+
+<script>
+(function(){
+  var HABITS=["Drink water regularly","Eat meals on time","Take short study breaks","Follow planned study tasks","Prepare for bedtime / sleep"];
+  var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var $=function(id){return document.getElementById(id)};
+  var store={};
+  try{store=JSON.parse(localStorage.getItem("p13-checklist")||"{}")}catch(e){store={}}
+  function save(){try{localStorage.setItem("p13-checklist",JSON.stringify(store))}catch(e){}}
+  function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  var date=today();
+  function blank(){return{h:[0,0,0,0,0],t:["","",""],n:"",m:""}}
+  function cur(){if(!store[date])store[date]=blank();return store[date]}
+
+  function render(){
+    var s=cur();
+    $("date").value=date;
+    var p=date.split("-");
+    $("day").value=DAYS[new Date(+p[0],+p[1]-1,+p[2]).getDay()];
+    var box=$("habits");box.innerHTML="";
+    HABITS.forEach(function(h,i){
+      var l=document.createElement("label");l.className="habit"+(s.h[i]?" done":"");
+      var c=document.createElement("input");c.type="checkbox";c.checked=!!s.h[i];
+      c.onchange=function(){s.h[i]=c.checked?1:0;save();render()};
+      var sp=document.createElement("span");sp.textContent=h;
+      l.appendChild(c);l.appendChild(sp);box.appendChild(l);
+    });
+    var st=document.querySelectorAll(".st");
+    st.forEach(function(el,i){el.value=s.t[i]||"";el.oninput=function(){s.t[i]=el.value;save()}});
+    $("note").value=s.n||"";$("tmr").value=s.m||"";
+    var n=s.h.reduce(function(a,b){return a+b},0),pct=Math.round(n/HABITS.length*100);
+    $("fill").style.width=pct+"%";$("bar").setAttribute("aria-valuenow",pct);
+    $("ptext").textContent=n+" of "+HABITS.length+" habits done";
+    var d=$("done"),pe=$("pend");d.innerHTML="";pe.innerHTML="";
+    HABITS.forEach(function(h,i){var li=document.createElement("li");li.textContent=h;(s.h[i]?d:pe).appendChild(li)});
+    if(!d.children.length){d.innerHTML="<li>Nothing yet</li>"}
+    if(!pe.children.length){pe.innerHTML="<li>All done</li>"}
+  }
+  $("date").onchange=function(){if($("date").value){date=$("date").value;render()}};
+  $("note").oninput=function(){cur().n=$("note").value;save()};
+  $("tmr").oninput=function(){cur().m=$("tmr").value;save()};
+  $("clear").onclick=function(){if(confirm("Clear everything for this day?")){store[date]=blank();save();render()}};
+  $("print").onclick=function(){window.print()};
+  render();
+})();
+</script>
+</body>
+</html>
